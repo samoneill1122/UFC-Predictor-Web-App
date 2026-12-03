@@ -4,6 +4,19 @@ import { Box, Button, Flex, Heading, Table} from '@radix-ui/themes'
 import FightPredictionTable from './FightPredictionTable'
 import axios from 'axios'
 
+export interface Prediction {
+    id: number,
+    fightId: number,
+    eventId: number,
+    eventTitle: string,
+    fightTitle: string,
+    cardSection: "main" | "prelims",
+    prediction: string,
+    confidence: number,
+    winner: string,
+    ordering: number
+}
+
 const NextCardPredictions = async () => {
     let cardTitle = "";
     let mainPredictions: any = [];
@@ -12,8 +25,8 @@ const NextCardPredictions = async () => {
         const res1 = await axios.get(`${process.env.BASE_URL}/api/next-card`);
         cardTitle = res1.data;
         const res2 = await axios.get(`${process.env.BASE_URL}/api/predictions`);
-        mainPredictions = res2.data.details.filter((pred: any) => pred.cardSection === "main");
-        prelimPredictions = res2.data.details.filter((pred: any) => pred.cardSection === "prelims");
+        mainPredictions = res2.data.details.filter((pred: Prediction) => pred.cardSection === "main");
+        prelimPredictions = res2.data.details.filter((pred: Prediction) => pred.cardSection === "prelims");
     } catch (error) {
         if (axios.isAxiosError(error)) {
             console.log(error.status)

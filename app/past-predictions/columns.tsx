@@ -3,21 +3,9 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { ChevronRight } from 'lucide-react'
 import { type DataTableFeatures } from "./data-table-features"
+import { Prediction } from "../components/NextCardPredictions"
 
-// This type is used to define the shape of our data.
-// You can use a Zod schema here if you want.
-export type PastPrediction = {
-  id: number
-  cardSection: "main" | "prelims"
-  eventTitle: string
-  fightTitle: string
-  prediction: string
-  winner: string
-  ordering: number
-}
-
-// Use `accessor` for data columns and `display` for columns without one.
-const columnHelper = createColumnHelper<DataTableFeatures, PastPrediction>()
+const columnHelper = createColumnHelper<DataTableFeatures, Prediction>()
 
 export const columns = columnHelper.columns([
   columnHelper.accessor("cardSection", {
@@ -57,6 +45,14 @@ export const columns = columnHelper.columns([
     cell: (info) => (
       <span className={info.getValue() === "Unable to predict" ? "text-orange-600" : ""}>
         {info.getValue()}
+      </span>
+    ),
+  }),
+  columnHelper.accessor("confidence", {
+    header: "Confidence",
+    cell: (info) => (
+      <span>
+        {(info.getValue() !== 0 && !Number.isNaN(info.getValue()) && info.getValue() !== null && info.getValue() !== undefined) ? ((info.getValue()*100).toFixed(0) + "%") : ""}
       </span>
     ),
   }),

@@ -97,7 +97,7 @@ export function DataTable<TData extends RowData>({
               <TableRow
                 key={row.id}
                 data-state={row.getIsSelected() && "selected"}
-                className={cn(row.getIsGrouped() && 'bg-muted-50 border-b-1 border-b-gray-500')}
+                className={cn(row.getIsGrouped() && 'bg-muted-50 border-b border-b-gray-500')}
               >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id}>

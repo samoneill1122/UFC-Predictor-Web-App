@@ -36,7 +36,6 @@ export async function predictNextUFCCard() {
                 ordering: c.ordering
             }));
     const cardPredictions = await getUFCCardPredictions(fighters)
-    console.log("CARD PREDS: ", cardPredictions);
     
     for (const prediction of cardPredictions.main)
         persistPrediction(nextUFCEventId, nextUFCEventTitle, prediction, "main");
@@ -98,7 +97,6 @@ async function getUFCCardPredictions(fighters: []) {
 }
 
 async function persistPrediction(nextUFCEventId: number, nextUFCEventTitle: string, prediction: any, cardSection: "main" | "prelims") {
-    console.log("PREDICTION:, " + prediction);
     const pred = await prisma.prediction.create({
         data: {
             fightId: prediction.fight_id,

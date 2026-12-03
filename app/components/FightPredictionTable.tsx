@@ -1,20 +1,10 @@
 import { Heading, Table } from '@radix-ui/themes'
 import React from 'react'
+import { Prediction } from './NextCardPredictions'
 
 interface Props {
     heading: string,
     predictions: Prediction[]
-}
-
-interface Prediction {
-    id: number,
-    fightId: number,
-    eventId: number,
-    fightTitle: string,
-    cardSection: string,
-    prediction: string,
-    confidence: number,
-    winner: string
 }
 
 const FightPredictionTable = ({heading, predictions}: Props) => {

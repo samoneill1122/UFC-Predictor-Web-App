@@ -1,10 +1,11 @@
 'use cache'
 import axios from 'axios'
 
-import { columns, PastPrediction } from "./columns"
+import { columns } from "./columns"
 import { DataTable } from "./data-table"
+import { Prediction } from '../components/NextCardPredictions';
 
-async function getData(): Promise<PastPrediction[]> {
+async function getData(): Promise<Prediction[]> {
     let predictions = [];
     try {
         const res = await axios.get(`${process.env.BASE_URL}/api/past-predictions`);
@@ -22,7 +23,7 @@ async function getData(): Promise<PastPrediction[]> {
 }
 
 export default async function DemoPage() {
-  const data = await getData()
+  const data = await getData();
 
   return (
     <div className="container mx-auto py-10">
